@@ -205,7 +205,7 @@ app.get('/api/blocklist', (req, res) => res.json([...blocked]));
 app.get('/api/config', (req, res) => res.json({ phoneAlerts: !!((TG_TOKEN && TG_CHAT) || DISCORD_WEBHOOK), workflow: !!N8N_WEBHOOK, ipReputation: !!ABUSEIPDB_KEY, savedData: !!MONGO_URI }));
 app.get('/api/agent-file', (req, res) => res.download(path.join(__dirname, 'agent', 'cybershield-agent.js')));
 
-app.use(express.static(path.join(__dirname, '../frontend-react/dist')));
+app.use(express.static(path.join(__dirname, '../client/dist')));
 
 // Old demo data (siteId 'default') is fake, so remove it. Nothing fake is created any more.
 async function purgeDemo() { try { if (Event) await Event.deleteMany({ siteId: 'default' }); else mem = mem.filter(e => e.siteId !== 'default'); } catch {} }
