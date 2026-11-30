@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Secrets (server/.env mein JWT_SECRET, INGEST_KEY, API keys hain)
+.env
+.env.*
+!.env.example
+
+# Build output (client/dist, server isse serve karta hai)
+dist/
+
+# Python (ai-engine)
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Logs
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
